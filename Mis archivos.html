@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mis archivos</title>
+<meta name="claude:search" content="Página muy simple para guardar fotos, videos y archivos que se pasan desde un pendrive. Tiene botones grandes y letra clara, y recuerda todo lo guardado en la misma computadora. Parecida a un álbum o a una carpeta de recuerdos.">
+<style>
+:root{
+  --bg:#fdf8f0; --card:#ffffff; --text:#2b2118; --muted:#6b5a4a; --line:#e6d9c6;
+  --main:#1f6f43; --main-t:#ffffff; --alt:#b3541e; --danger:#b3261e;
+  --fs:20px;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#1b1713; --card:#262019; --text:#f4ece0; --muted:#c2b3a0; --line:#40362b;
+    --main:#4cb27a; --main-t:#0f1f16; --alt:#ec9a62; --danger:#ff8a80;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1b1713; --card:#262019; --text:#f4ece0; --muted:#c2b3a0; --line:#40362b;
+  --main:#4cb27a; --main-t:#0f1f16; --alt:#ec9a62; --danger:#ff8a80;
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Segoe UI",Verdana,Arial,sans-serif;font-size:var(--fs);line-height:1.45}
+main{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+h1{font-size:2em;margin:6px 0 4px}
+.sub{color:var(--muted);margin:0 0 20px}
+button{font:inherit;cursor:pointer;border-radius:16px;border:3px solid transparent;padding:14px 22px;font-weight:700}
+button:focus-visible,input:focus-visible{outline:4px solid var(--alt);outline-offset:2px}
+.big{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;background:var(--main);color:var(--main-t);font-size:1.3em;padding:26px 20px;border-radius:22px}
+.drop{margin-top:10px;text-align:center;color:var(--muted);font-size:.85em}
+.drop.over{color:var(--main);font-weight:700}
+.steps{background:var(--card);border:2px dashed var(--line);border-radius:20px;padding:18px 22px;margin:20px 0}
+.steps ol{margin:8px 0 0;padding-left:1.3em}
+.steps li{margin:6px 0}
+.tabs{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 16px}
+.tab{background:var(--card);color:var(--text);border-color:var(--line)}
+.tab[aria-pressed="true"]{background:var(--alt);color:#fff;border-color:var(--alt)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tab[aria-pressed="true"]{color:#1b1713}}
+:root[data-theme="dark"] .tab[aria-pressed="true"]{color:#1b1713}
+.msg{border-radius:16px;padding:14px 18px;margin:16px 0;font-weight:700;background:var(--card);border:3px solid var(--main)}
+.msg.err{border-color:var(--danger);color:var(--danger)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.item{background:var(--card);border:2px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:170px;background:var(--line);display:flex;align-items:center;justify-content:center;font-size:4em;overflow:hidden}
+.thumb img,.thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.info{padding:12px 14px 4px}
+.name{font-weight:700;word-break:break-word;font-size:.95em}
+.meta{color:var(--muted);font-size:.8em}
+.acts{display:flex;gap:8px;padding:10px 14px 14px;margin-top:auto}
+.acts button{flex:1;padding:12px 8px;font-size:.9em}
+.open{background:var(--main);color:var(--main-t)}
+.del{background:transparent;color:var(--danger);border-color:var(--danger)}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.tools{margin-top:40px;display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;color:var(--muted);font-size:.8em}
+.tools button{background:var(--card);color:var(--text);border-color:var(--line);font-size:.9em;padding:10px 16px}
+.ov{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.ov[hidden]{display:none}
+.box{background:var(--card);border-radius:22px;padding:18px;max-width:900px;width:100%;max-height:92vh;overflow:auto;text-align:center}
+.box img,.box video{max-width:100%;max-height:68vh;border-radius:12px}
+.box audio{width:100%}
+.box iframe{width:100%;height:68vh;border:0;border-radius:12px;background:#fff}
+.box h2{font-size:1.05em;margin:0 0 12px;word-break:break-word}
+.row{display:flex;gap:12px;justify-content:center;margin-top:14px;flex-wrap:wrap}
+.row button{min-width:150px}
+.cancel{background:var(--card);color:var(--text);border-color:var(--line)}
+.dangerb{background:var(--danger);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .dangerb{color:#1b1713}}
+:root[data-theme="dark"] .dangerb{color:#1b1713}
+</style>
+</head>
+<body>
+<main>
+  <h1>📁 Mis archivos</h1>
+  <p class="sub">Acá se guardan las fotos, los videos y los papeles del pendrive.</p>
+
+  <button class="big" id="add" type="button">➕ Guardar cosas del pendrive</button>
+  <div class="drop" id="drop">También se pueden arrastrar los archivos hasta acá.</div>
+  <input id="pick" type="file" multiple hidden>
+
+  <div class="steps" id="steps" hidden>
+    <strong>¿Cómo se usa?</strong>
+    <ol>
+      <li>Poner el pendrive en la computadora.</li>
+      <li>Tocar el botón verde de arriba.</li>
+      <li>Elegir el pendrive, marcar lo que se quiere guardar y tocar “Abrir”.</li>
+    </ol>
+  </div>
+
+  <div id="status" role="status" aria-live="polite"></div>
+
+  <div class="tabs" id="tabs">
+    <button class="tab" data-f="all" aria-pressed="true" type="button">Todo</button>
+    <button class="tab" data-f="foto" aria-pressed="false" type="button">🖼️ Fotos</button>
+    <button class="tab" data-f="video" aria-pressed="false" type="button">🎬 Videos</button>
+    <button class="tab" data-f="otro" aria-pressed="false" type="button">📄 Otros</button>
+  </div>
+
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" hidden>Todavía no hay nada guardado acá.</div>
+
+  <div class="tools">
+    <span id="count"></span>
+    <span>
+      <button id="zoom" type="button">🔎 Letra más grande</button>
+    </span>
+  </div>
+  <p class="meta" style="margin-top:18px">Todo se guarda en esta computadora y en este navegador. Si se borran los datos del navegador, se pierden los archivos, así que conviene no borrarlos y tener el pendrive guardado también.</p>
+</main>
+
+<div class="ov" id="viewer" hidden>
+  <div class="box">
+    <h2 id="vtitle"></h2>
+    <div id="vbody"></div>
+    <div class="row"><button class="open" id="vclose" type="button">✖ Cerrar</button></div>
+  </div>
+</div>
+
+<div class="ov" id="confirm" hidden>
+  <div class="box">
+    <h2 id="ctitle">¿Borrar este archivo?</h2>
+    <p>Después no se puede recuperar.</p>
+    <div class="row">
+      <button class="cancel" id="cno" type="button">No, dejarlo</button>
+      <button class="dangerb" id="cyes" type="button">Sí, borrar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var DB="mis-archivos", ST="files", db=null, items=[], filter="all", urls=[];
+  var $=function(id){return document.getElementById(id)};
+  var grid=$("grid"), statusEl=$("status");
+
+  function openDB(){
+    return new Promise(function(res,rej){
+      if(!window.indexedDB){rej(new Error("sin indexedDB"));return}
+      var r=indexedDB.open(DB,1);
+      r.onupgradeneeded=function(){r.result.createObjectStore(ST,{keyPath:"id",autoIncrement:true})};
+      r.onsuccess=function(){res(r.result)};
+      r.onerror=function(){rej(r.error)};
+    });
+  }
+  function tx(mode){return db.transaction(ST,mode).objectStore(ST)}
+  function req(r){return new Promise(function(res,rej){r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+  function loadAll(){return req(tx("readonly").getAll())}
+  function putOne(rec){return req(tx("readwrite").add(rec))}
+  function delOne(id){return req(tx("readwrite").delete(id))}
+
+  function kind(f){
+    var t=f.type||"", n=(f.name||"").toLowerCase();
+    if(t.indexOf("image/")===0||/\.(jpe?g|png|gif|webp|bmp|heic)$/.test(n))return "foto";
+    if(t.indexOf("video/")===0||/\.(mp4|mov|avi|mkv|wmv|webm|3gp|mpe?g)$/.test(n))return "video";
+    return "otro";
+  }
+  function size(b){
+    if(b<1024)return b+" bytes";
+    if(b<1048576)return Math.round(b/1024)+" KB";
+    if(b<1073741824)return (b/1048576).toFixed(1).replace(".",",")+" MB";
+    return (b/1073741824).toFixed(2).replace(".",",")+" GB";
+  }
+  function fdate(t){
+    try{return new Date(t).toLocaleDateString("es-AR",{day:"numeric",month:"long",year:"numeric"})}catch(e){return ""}
+  }
+  function say(text,err){
+    statusEl.textContent="";
+    if(!text)return;
+    var d=document.createElement("div");
+    d.className="msg"+(err?" err":"");
+    d.textContent=text;
+    statusEl.appendChild(d);
+  }
+
+  function render(){
+    urls.forEach(function(u){URL.revokeObjectURL(u)}); urls=[];
+    grid.textContent="";
+    var list=items.filter(function(i){return filter==="all"||i.kind===filter})
+                  .sort(function(a,b){return b.added-a.added});
+    $("empty").hidden=list.length>0;
+    $("empty").textContent=items.length?"No hay nada en esta sección.":"Todavía no hay nada guardado acá.";
+    $("steps").hidden=items.length>0;
+    $("count").textContent=items.length===1?"1 archivo guardado":items.length+" archivos guardados";
+    list.forEach(function(it){
+      var card=document.createElement("div"); card.className="item";
+      var th=document.createElement("div"); th.className="thumb";
+      if(it.kind==="foto"&&it.type.indexOf("image/")===0&&!/heic/i.test(it.name)){
+        var u=URL.createObjectURL(it.blob); urls.push(u);
+        var im=document.createElement("img"); im.src=u; im.alt=it.name; th.appendChild(im);
+      }else if(it.kind==="video"){
+        var u2=URL.createObjectURL(it.blob); urls.push(u2);
+        var v=document.createElement("video"); v.src=u2+"#t=0.5"; v.preload="metadata"; v.muted=true; v.playsInline=true;
+        th.appendChild(v);
+      }else{
+        th.textContent=it.kind==="foto"?"🖼️":(it.type.indexOf("audio/")===0?"🎵":"📄");
+      }
+      var info=document.createElement("div"); info.className="info";
+      var nm=document.createElement("div"); nm.className="name"; nm.textContent=it.name;
+      var mt=document.createElement("div"); mt.className="meta"; mt.textContent=size(it.size)+" · guardado el "+fdate(it.added);
+      info.appendChild(nm); info.appendChild(mt);
+      var acts=document.createElement("div"); acts.className="acts";
+      var b1=document.createElement("button"); b1.className="open"; b1.type="button"; b1.textContent="👁️ Abrir";
+      b1.onclick=function(){openItem(it)};
+      var b2=document.createElement("button"); b2.className="del"; b2.type="button"; b2.textContent="🗑️ Borrar";
+      b2.onclick=function(){askDelete(it)};
+      acts.appendChild(b1); acts.appendChild(b2);
+      card.appendChild(th); card.appendChild(info); card.appendChild(acts);
+      grid.appendChild(card);
+    });
+  }
+
+  var vurl=null;
+  function openItem(it){
+    var body=$("vbody"); body.textContent="";
+    $("vtitle").textContent=it.name;
+    vurl=URL.createObjectURL(it.blob);
+    var el;
+    if(it.type.indexOf("image/")===0){el=document.createElement("img");el.src=vurl;el.alt=it.name}
+    else if(it.kind==="video"){el=document.createElement("video");el.src=vurl;el.controls=true;el.autoplay=true;el.playsInline=true}
+    else if(it.type.indexOf("audio/")===0){el=document.createElement("audio");el.src=vurl;el.controls=true;el.autoplay=true}
+    else if(it.type==="application/pdf"){el=document.createElement("iframe");el.src=vurl;el.title=it.name}
+    else{
+      el=document.createElement("p");
+      el.textContent="Este tipo de archivo no se puede mirar acá, pero está guardado a salvo.";
+    }
+    body.appendChild(el);
+    $("viewer").hidden=false;
+  }
+  function closeViewer(){
+    $("viewer").hidden=true; $("vbody").textContent="";
+    if(vurl){URL.revokeObjectURL(vurl);vurl=null}
+  }
+  $("vclose").onclick=closeViewer;
+
+  var pending=null;
+  function askDelete(it){pending=it;$("ctitle").textContent="¿Borrar “"+it.name+"”?";$("confirm").hidden=false}
+  $("cno").onclick=function(){pending=null;$("confirm").hidden=true};
+  $("cyes").onclick=function(){
+    var it=pending; pending=null; $("confirm").hidden=true;
+    if(!it)return;
+    delOne(it.id).then(function(){
+      items=items.filter(function(x){return x.id!==it.id});
+      render(); say("Listo, se borró el archivo.");
+    }).catch(function(){say("No se pudo borrar. Probar de nuevo.",true)});
+  };
+  document.addEventListener("keydown",function(e){
+    if(e.key==="Escape"){closeViewer();$("confirm").hidden=true;pending=null}
+  });
+
+  async function saveFiles(files){
+    if(!db){say("Esta página no puede guardar en este navegador. Probar con Chrome, Edge o Firefox sin ventana privada.",true);return}
+    files=Array.prototype.slice.call(files);
+    if(!files.length)return;
+    var ok=0, fail=0;
+    for(var i=0;i<files.length;i++){
+      var f=files[i];
+      say("Guardando "+(i+1)+" de "+files.length+": "+f.name+" … (no sacar el pendrive todavía)");
+      try{
+        var rec={name:f.name,type:f.type||"",size:f.size,added:Date.now(),kind:kind(f),blob:f};
+        var id=await putOne(rec); rec.id=id; items.push(rec); ok++;
+      }catch(e){fail++}
+    }
+    render();
+    if(fail&&!ok)say("No se pudo guardar. Puede que no haya más lugar en la computadora.",true);
+    else if(fail)say("Se guardaron "+ok+" y "+fail+" no se pudieron guardar (puede faltar lugar).",true);
+    else say("✔ Listo. Se guardaron "+ok+(ok===1?" archivo.":" archivos.")+" Ya se puede sacar el pendrive.");
+    try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist()}catch(e){}
+  }
+
+  $("add").onclick=function(){$("pick").click()};
+  $("pick").onchange=function(){var f=this.files; saveFiles(f).then(function(){$("pick").value=""})};
+
+  var drop=$("drop");
+  ["dragenter","dragover"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();drop.classList.add("over")})});
+  ["dragleave","drop"].forEach(function(n){document.addEventListener(n,function(e){e.preventDefault();drop.classList.remove("over")})});
+  document.addEventListener("drop",function(e){if(e.dataTransfer&&e.dataTransfer.files)saveFiles(e.dataTransfer.files)});
+
+  $("tabs").onclick=function(e){
+    var b=e.target.closest(".tab"); if(!b)return;
+    filter=b.getAttribute("data-f");
+    Array.prototype.forEach.call(document.querySelectorAll(".tab"),function(t){t.setAttribute("aria-pressed",t===b?"true":"false")});
+    render();
+  };
+
+  var big=false;
+  try{big=localStorage.getItem("zoom")==="1"}catch(e){}
+  function applyZoom(){
+    document.documentElement.style.setProperty("--fs",big?"26px":"20px");
+    $("zoom").textContent=big?"🔎 Letra normal":"🔎 Letra más grande";
+  }
+  $("zoom").onclick=function(){big=!big;applyZoom();try{localStorage.setItem("zoom",big?"1":"0")}catch(e){}};
+  applyZoom();
+
+  openDB().then(function(d){db=d;return loadAll()}).then(function(all){items=all;render()})
+  .catch(function(){render();say("Esta página no puede guardar en este navegador. Probar con Chrome, Edge o Firefox sin ventana privada.",true)});
+})();
+</script>
+</body>
+</html>
